@@ -1,0 +1,12 @@
+{% comment %}Last item of a homepage product card: "Quick add" (no choices needed) or "Choose options". Shown on hover
+on computers and always on touch screens. The original cards have a fixed height, so it doesn't move anything.{% endcomment %}
+<div class="card-action">
+    {% if card.quick_add %}
+    <form method="post" action="{% url 'cart:add' p.pk %}" class="card-quick">{% csrf_token %}
+        <input type="hidden" name="quantity" value="1">{% if card.quick_colour %}<input type="hidden" name="colour" value="{{ card.quick_colour }}">{% endif %}
+        <button type="submit">Quick add</button>
+    </form>
+    {% else %}
+    <a class="card-quick" href="{{ p.get_absolute_url }}">Choose options</a>
+    {% endif %}
+</div>
