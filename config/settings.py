@@ -228,3 +228,10 @@ if os.getenv("LOG_DIR"):
     LOGGING["root"]["handlers"].append("file")
     for name in ("django.request", "django.security"):
         LOGGING["loggers"][name]["handlers"].append("file")
+
+
+
+# Vercel par automatically allow
+if os.getenv("VERCEL"):
+    ALLOWED_HOSTS = list(ALLOWED_HOSTS) + [".vercel.app"]
+    CSRF_TRUSTED_ORIGINS = list(CSRF_TRUSTED_ORIGINS) + ["https://*.vercel.app"]
